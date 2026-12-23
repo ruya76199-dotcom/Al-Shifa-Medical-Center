@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مركز الشفاء التخصصي | Al-Shifa Medical Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Background Ambient Shapes & JS Canvas -->
+  <div class="ambient-bg" aria-hidden="true">
+    <canvas id="bgCanvas"></canvas>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="logo" aria-label="Al-Shifa Medical Center">
+        <svg class="logo-svg" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="logoGrad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#0ea5e9" />
+              <stop offset="100%" stop-color="#10b981" />
+            </linearGradient>
+          </defs>
+          <rect width="48" height="48" rx="14" fill="url(#logoGrad)" />
+          <path d="M24 12V36M12 24H36" stroke="white" stroke-width="4.5" stroke-linecap="round" />
+          <path d="M16 24H20L22.5 18L25.5 30L28 24H32" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.25" />
+        </svg>
+        <div class="logo-text">
+          <span class="logo-title" data-i18n="brand_name">مركز الشفاء التخصصي</span>
+          <span class="logo-sub" data-i18n="brand_sub">رعاية طبية متكاملة في مصر</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" class="nav-link active" data-i18n="nav_home">الرئيسية</a>
+        <a href="#specialties" class="nav-link" data-i18n="nav_specialties">التخصصات</a>
+        <a href="#about" class="nav-link" data-i18n="nav_about">عن المركز</a>
+        <a href="#doctors" class="nav-link" data-i18n="nav_doctors">الأطباء</a>
+        <a href="#contact" class="nav-link" data-i18n="nav_contact">تواصل معنا</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="lang-btn" id="langToggle" type="button" aria-label="Switch Language">
+          <span class="lang-icon">🌐</span>
+          <span id="langLabel">EN</span>
+        </button>
+        <a href="#booking" class="btn btn-primary btn-sm" data-i18n="nav_book">احجز موعدك</a>
+        <button class="hamburger" id="hamburger" type="button" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="badge-pill">
+            <span class="pulse-dot"></span>
+            <span data-i18n="hero_badge">رعاية طبية معتمدة 24/7 في القاهرة</span>
+          </div>
+          <h1 class="hero-title" data-i18n="hero_title">
+            صحتك وصحة أسرتك في أيدٍ <span class="gradient-text">أمينة ومتميزة</span>
+          </h1>
+          <p class="hero-desc" data-i18n="hero_desc">
+            نجمع بين نخبة من كبار الاستشاريين في مصر وأحدث الأجهزة التشخيصية العالمية لنقدم لك تجربة علاجية متكاملة بمعايير الجودة العالمية.
+          </p>
+          <div class="hero-cta">
+            <a href="#booking" class="btn btn-primary btn-lg" data-i18n="hero_cta_primary">احجز كشفك الآن</a>
+            <a href="#specialties" class="btn btn-outline btn-lg" data-i18n="hero_cta_secondary">استكشف التخصصات</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <div class="stat-num" data-target="18">0</div>
+              <div class="stat-label" data-i18n="stat_specialties">تخصص طبي</div>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <div class="stat-num" data-target="45">0</div>
+              <div class="stat-label" data-i18n="stat_doctors">استشاري وأخصائي</div>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <div class="stat-num" data-target="50000">0</div>
+              <div class="stat-label" data-i18n="stat_patients">مريض سعيد</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="hero-card-main">
+            <svg class="hero-illustration" viewBox="0 0 400 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="200" cy="180" r="140" fill="url(#heroCircle)" opacity="0.15" />
+              <defs>
+                <linearGradient id="heroCircle" x1="60" y1="40" x2="340" y2="320" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#0ea5e9" />
+                  <stop offset="1" stop-color="#10b981" />
+                </linearGradient>
+              </defs>
+              <!-- Medical Building / Shield -->
+              <rect x="115" y="75" width="170" height="210" rx="24" fill="white" stroke="#e2e8f0" stroke-width="2" />
+              <rect x="135" y="95" width="130" height="44" rx="12" fill="#f0f9ff" />
+              <path d="M200 105V129M188 117H212" stroke="#0ea5e9" stroke-width="5" stroke-linecap="round" />
+              <!-- Heartbeat line -->
+              <path d="M135 180H165L180 155L198 205L215 168L228 180H265" stroke="#10b981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="ecg-line" />
+              <!-- Bottom bars -->
+              <rect x="135" y="230" width="90" height="12" rx="6" fill="#e2e8f0" />
+              <rect x="135" y="252" width="130" height="12" rx="6" fill="#f1f5f9" />
+            </svg>
+
+            <!-- Floating Card 1 -->
+            <div class="float-card float-1">
+              <span class="float-icon">🩺</span>
+              <div>
+                <strong data-i18n="float_1_title">استشاريون معتمدون</strong>
+                <small data-i18n="float_1_sub">خبرة تتجاوز 15 عاماً</small>
+              </div>
+            </div>
+
+            <!-- Floating Card 2 -->
+            <div class="float-card float-2">
+              <span class="float-icon">⚡</span>
+              <div>
+                <strong data-i18n="float_2_title">حجز فوري</strong>
+                <small data-i18n="float_2_sub">بدون انتظار</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Specialties Section -->
+    <section class="section" id="specialties">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag" data-i18n="spec_tag">عياداتنا المتخصصة</span>
+          <h2 class="section-title" data-i18n="spec_title">تخصصات طبية شاملة لكل أفراد الأسرة</h2>
+          <p class="section-subtitle" data-i18n="spec_subtitle">
+            نوفر أحدث العيادات المجهزة بأعلى التقنيات الطبية لتشخيص وعلاج مختلف الحالات بدقة وأمان.
+          </p>
+        </div>
+
+        <div class="specialties-grid">
+          <div class="spec-card reveal">
+            <div class="spec-icon">❤️</div>
+            <h3 data-i18n="spec_cardio_title">أمراض القلب والأوعية</h3>
+            <p data-i18n="spec_cardio_desc">رسم قلب، إيكو، ومتابعة ضغط الدم والشرايين بأحدث الأجهزة.</p>
+          </div>
+          <div class="spec-card reveal">
+            <div class="spec-icon">🦷</div>
+            <h3 data-i18n="spec_dental_title">طب وجراحة الأسنان</h3>
+            <p data-i18n="spec_dental_desc">زراعة الأسنان، تقويم، وتجميل الابتسامة بدون ألم.</p>
+          </div>
+          <div class="spec-card reveal">
+            <div class="spec-icon">👶</div>
+            <h3 data-i18n="spec_peds_title">طب الأطفال وحديثي الولادة</h3>
+            <p data-i18n="spec_peds_desc">متابعة النمو، التطعيمات، وعلاج حساسية الأطفال.</p>
+          </div>
+          <div class="spec-card reveal">
+            <div class="spec-icon">🦴</div>
+            <h3 data-i18n="spec_ortho_title">العظام والمفاصل</h3>
+            <p data-i18n="spec_ortho_desc">علاج إصابات الملاعب، خشونة المفاصل، والعمود الفقري.</p>
+          </div>
+          <div class="spec-card reveal">
+            <div class="spec-icon">✨</div>
+            <h3 data-i18n="spec_derm_title">الجلدية والليزر</h3>
+            <p data-i18n="spec_derm_desc">علاج الأمراض الجلدية، جلسات النضارة، وإزالة الشعر بالليزر.</p>
+          </div>
+          <div class="spec-card reveal">
+            <div class="spec-icon">👁️</div>
+            <h3 data-i18n="spec_eye_title">طب وجراحة العيون</h3>
+            <p data-i18n="spec_eye_desc">تصحيح الإبصار، فحص قاع العين، وعلاج المياه البيضاء.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About / Why Choose Us -->
+    <section class="section section-alt" id="about">
+      <div class="container about-grid">
+        <div class="about-visual reveal">
+          <div class="about-box">
+            <div class="about-badge-lg">
+              <span class="about-years">15+</span>
+              <span data-i18n="about_years_label">عاماً من التميز الطبي في مصر</span>
+            </div>
+            <div class="about-features-mini">
+              <div class="mini-feat">
+                <span>🔬</span>
+                <span data-i18n="about_lab">معمل تحاليل وأشعة متكامل</span>
+              </div>
+              <div class="mini-feat">
+                <span>🚑</span>
+                <span data-i18n="about_er">طوارئ واستقبال 24 ساعة</span>
+              </div>
+              <div class="mini-feat">
+                <span>💳</span>
+                <span data-i18n="about_ins">تعاقد مع كبرى شركات التأمين</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-content reveal">
+          <span class="section-tag" data-i18n="about_tag">لماذا مركز الشفاء؟</span>
+          <h2 class="section-title" data-i18n="about_title">رعاية صحية بمعايير عالمية في قلب القاهرة</h2>
+          <p class="about-text" data-i18n="about_desc">
+            تأسس مركز الشفاء التخصصي ليكون الوجهة الطبية الأولى للأسرة المصرية، حيث نلتزم بتقديم خدمة طبية إنسانية دقيقة تعتمد على أحدث البروتوكولات العلاجية العالمية.
+          </p>
+          <ul class="check-list">
+            <li data-i18n="about_pt_1">نخبة من أساتذة الجامعات المصرية واستشاريي الزمالة البريطانية.</li>
+            <li data-i18n="about_pt_2">نظام ملف طبي إلكتروني موحد لمتابعة حالتك بسهولة.</li>
+            <li data-i18n="about_pt_3">التزام كامل بمعايير مكافحة العدوى والتعقيم المستمر.</li>
+          </ul>
+          <a href="#booking" class="btn btn-primary" data-i18n="about_cta">تواصل مع فريقنا الطبي</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Doctors Section -->
+    <section class="section" id="doctors">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag" data-i18n="doc_tag">فريقنا الطبي</span>
+          <h2 class="section-title" data-i18n="doc_title">نخبة من أمهر الأطباء والاستشاريين</h2>
+          <p class="section-subtitle" data-i18n="doc_subtitle">
+            اختر طبيبك واحجز موعدك مباشرة بكل سهولة.
+          </p>
+        </div>
+
+        <div class="doctors-grid">
+          <div class="doc-card reveal">
+            <div class="doc-avatar">👨‍⚕️</div>
+            <h3 data-i18n="doc_1_name">د. أحمد المنصور</h3>
+            <span class="doc-spec" data-i18n="doc_1_spec">استشاري أمراض القلب</span>
+            <p class="doc-exp" data-i18n="doc_1_exp">خبرة 18 عاماً - قصر العيني</p>
+            <a href="#booking" class="btn btn-outline btn-sm book-doc-btn" data-doc="د. أحمد المنصور" data-i18n="doc_book">احجز مع الطبيب</a>
+          </div>
+          <div class="doc-card reveal">
+            <div class="doc-avatar">👩‍⚕️</div>
+            <h3 data-i18n="doc_2_name">د. سارة عبد الرحمن</h3>
+            <span class="doc-spec" data-i18n="doc_2_spec">استشاري طب الأطفال</span>
+            <p class="doc-exp" data-i18n="doc_2_exp">خبرة 14 عاماً - جامعة عين شمس</p>
+            <a href="#booking" class="btn btn-outline btn-sm book-doc-btn" data-doc="د. سارة عبد الرحمن" data-i18n="doc_book">احجز مع الطبيب</a>
+          </div>
+          <div class="doc-card reveal">
+            <div class="doc-avatar">👨‍⚕️</div>
+            <h3 data-i18n="doc_3_name">د. كريم الشناوي</h3>
+            <span class="doc-spec" data-i18n="doc_3_spec">استشاري جراحة العظام</span>
+            <p class="doc-exp" data-i18n="doc_3_exp">خبرة 16 عاماً - زمالة ألمانيا</p>
+            <a href="#booking" class="btn btn-outline btn-sm book-doc-btn" data-doc="د. كريم الشناوي" data-i18n="doc_book">احجز مع الطبيب</a>
+          </div>
+          <div class="doc-card reveal">
+            <div class="doc-avatar">👩‍⚕️</div>
+            <h3 data-i18n="doc_4_name">د. مريم حسام</h3>
+            <span class="doc-spec" data-i18n="doc_4_spec">أخصائية الجلدية والليزر</span>
+            <p class="doc-exp" data-i18n="doc_4_exp">خبرة 10 أعوام - جامعة القاهرة</p>
+            <a href="#booking" class="btn btn-outline btn-sm book-doc-btn" data-doc="د. مريم حسام" data-i18n="doc_book">احجز مع الطبيب</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section class="section section-alt" id="booking">
+      <div class="container booking-wrapper reveal">
+        <div class="booking-info">
+          <span class="section-tag" data-i18n="book_tag">حجز إلكتروني سريع</span>
+          <h2 class="section-title" data-i18n="book_title">احجز موعدك في خطوة واحدة</h2>
+          <p data-i18n="book_desc">
+            املأ البيانات التالية وسيتواصل معك فريق خدمة العملاء لتأكيد الموعد خلال دقائق.
+          </p>
+          <div class="booking-highlights">
+            <div class="bh-item">
+              <span>📞</span>
+              <div>
+                <strong data-i18n="book_hotline">الخط الساخن</strong>
+                <p dir="ltr">19842</p>
+              </div>
+            </div>
+            <div class="bh-item">
+              <span>🕒</span>
+              <div>
+                <strong data-i18n="book_hours_title">مواعيد العمل</strong>
+                <p data-i18n="book_hours_val">يومياً من 9 صباحاً حتى 11 مساءً</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form class="booking-form" id="bookingForm">
+          <div class="form-group">
+            <label for="patientName" data-i18n="form_name">الاسم بالكامل</label>
+            <input type="text" id="patientName" required data-i18n-placeholder="form_name_ph" placeholder="أدخل اسمك ثلاثي" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="patientPhone" data-i18n="form_phone">رقم الموبايل (مصر)</label>
+              <input type="tel" id="patientPhone" required dir="ltr" placeholder="010 1234 5678" />
+            </div>
+            <div class="form-group">
+              <label for="bookingDate" data-i18n="form_date">تاريخ الكشف المفضل</label>
+              <input type="date" id="bookingDate" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="specialtySelect" data-i18n="form_spec">التخصص المطلوب</label>
+            <select id="specialtySelect" required>
+              <option value="cardio" data-i18n="spec_cardio_title">أمراض القلب والأوعية</option>
+              <option value="dental" data-i18n="spec_dental_title">طب وجراحة الأسنان</option>
+              <option value="peds" data-i18n="spec_peds_title">طب الأطفال وحديثي الولادة</option>
+              <option value="ortho" data-i18n="spec_ortho_title">العظام والمفاصل</option>
+              <option value="derm" data-i18n="spec_derm_title">الجلدية والليزر</option>
+              <option value="eye" data-i18n="spec_eye_title">طب وجراحة العيون</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" data-i18n="form_submit">تأكيد طلب الحجز</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag" data-i18n="contact_tag">موقعنا في مصر</span>
+          <h2 class="section-title" data-i18n="contact_title">تواصل معنا أو تفضل بزيارتنا</h2>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card reveal">
+            <span class="contact-icon">📍</span>
+            <h3 data-i18n="contact_addr_title">العنوان</h3>
+            <p data-i18n="contact_addr_val">شارع التسعين الشمالي، التجمع الخامس، القاهرة الجديدة، مصر</p>
+          </div>
+          <div class="contact-card reveal">
+            <span class="contact-icon">📱</span>
+            <h3 data-i18n="contact_phone_title">الهاتف والواتساب</h3>
+            <p dir="ltr">+20 100 123 4567</p>
+            <p dir="ltr">+20 2 2618 9000</p>
+          </div>
+          <div class="contact-card reveal">
+            <span class="contact-icon">✉️</span>
+            <h3 data-i18n="contact_email_title">البريد الإلكتروني</h3>
+            <p dir="ltr">info@alshifa-egypt.com</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <strong data-i18n="brand_name">مركز الشفاء التخصصي</strong>
+        <p data-i18n="footer_desc">رعاية طبية متكاملة بأعلى معايير الجودة في مصر.</p>
+      </div>
+      <div class="footer-copy">
+        <p data-i18n="footer_copy">© 2026 مركز الشفاء التخصصي. جميع الحقوق محفوظة.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/201001234567" target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="WhatsApp">
+    💬
+  </a>
+
+  <!-- Success Modal -->
+  <div class="modal-overlay" id="successModal" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-icon">✅</div>
+      <h3 data-i18n="modal_title">تم استلام طلب الحجز بنجاح!</h3>
+      <p id="modalMessage" data-i18n="modal_desc">سيتواصل معك فريقنا خلال 15 دقيقة لتأكيد الموعد.</p>
+      <button type="button" class="btn btn-primary" id="closeModal" data-i18n="modal_close">حسناً</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
